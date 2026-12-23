@@ -1,8 +1,8 @@
 # 06 — UI Design System
 
-Version: 1.0
+Version: 1.1
 
-Status: Draft
+Status: Approved (Aligned with Implemented Dashboard)
 
 ---
 
@@ -61,45 +61,31 @@ Professional
 
 # Color Palette
 
-Primary
+Source of Truth:
+- Neutral monochrome **OKLCH** CSS variables defined in `frontend/app/globals.css`.
+- The existing implemented **Dashboard** visual language defines the canonical product aesthetic (calm, minimal, high-contrast neutral surfaces).
+- Do **not** introduce a conflicting blue/purple brand palette.
+- Note: `frontend/styles/design-tokens.ts` currently holds older draft hex values and will be reconciled with `globals.css` during cleanup.
 
-Blue
+Surfaces (Light / Dark OKLCH):
+- Background (`--background`): `oklch(1 0 0)` / `oklch(0.145 0 0)`
+- Card (`--card`): `oklch(1 0 0)` / `oklch(0.205 0 0)`
+- Popover (`--popover`): `oklch(1 0 0)` / `oklch(0.205 0 0)`
+- Secondary / Muted / Accent: neutral monochrome OKLCH steps (`0.97` light / `0.269` dark)
 
-Secondary
+Brand & Ink:
+- Primary (`--primary`): `oklch(0.205 0 0)` / `oklch(0.922 0 0)`
+- Foreground (`--foreground`): `oklch(0.145 0 0)` / `oklch(0.985 0 0)`
+- Muted Foreground (`--muted-foreground`): `oklch(0.556 0 0)` / `oklch(0.708 0 0)`
 
-Purple
+Borders & Inputs:
+- Border (`--border`): `oklch(0.922 0 0)` / `oklch(1 0 0 / 10%)`
+- Input (`--input`): `oklch(0.922 0 0)` / `oklch(1 0 0 / 15%)`
+- Ring (`--ring`): `oklch(0.708 0 0)` / `oklch(0.556 0 0)`
 
-Success
-
-Green
-
-Warning
-
-Orange
-
-Danger
-
-Red
-
-Neutral
-
-Gray Scale
-
-Background (Dark)
-
-#0B0F19
-
-Background (Light)
-
-#FFFFFF
-
-Text Dark
-
-#111827
-
-Text Light
-
-#F9FAFB
+Semantic Feedback (reserved strictly for status/meaning, never branding):
+- Destructive (`--destructive`): `oklch(0.577 0.245 27.325)` / `oklch(0.704 0.191 22.216)`
+- Success / Warning / Info: subtle semantic indicators only (e.g., task priority, trends)
 
 ---
 
@@ -107,11 +93,11 @@ Text Light
 
 Primary Font
 
-Inter
+Geist (`--font-geist-sans`)
 
-Code Font
+Code / Mono Font
 
-JetBrains Mono
+Geist Mono (`--font-geist-mono`)
 
 Font Scale
 
@@ -213,7 +199,7 @@ Grid
 
 Sidebar
 
-280px
+256px (`w-64`) for global application navigation
 
 Dashboard Content
 
@@ -391,15 +377,15 @@ Toast Animation
 
 # Theme
 
-Dark Mode
+System Theme
 
-Default
+Default (`defaultTheme="system"` via `next-themes`)
 
 Light Mode
 
 Supported
 
-System Theme
+Dark Mode
 
 Supported
 
@@ -447,17 +433,24 @@ Large Desktop
 
 # Dashboard Layout
 
-Left Sidebar
+Left Sidebar (`AppShell`, `w-64`)
 
-Top Navigation
+Top Navigation (`Header`)
 
 Main Content
 
-Right Activity Panel
+Responsive Mobile Menu (planned)
 
-Floating AI Assistant
+---
 
-Responsive Mobile Menu
+# AI Workspace Layout (Exception to `AppShell`)
+
+The AI Workspace (`/ai-chat`) uses a dedicated **three-panel layout** without the global `AppShell` sidebar to avoid duplicate competing sidebars:
+
+- **Top Workspace Header** (compact; includes clear navigation back to Dashboard)
+- **Left Panel:** Learning Navigator (collapsible / drawer on tablet & mobile)
+- **Center Panel:** Thinking Workspace (Knowledge Blocks + Prompt Composer)
+- **Right Panel:** Learning Context Panel (drawer / bottom sheet on tablet & mobile)
 
 ---
 

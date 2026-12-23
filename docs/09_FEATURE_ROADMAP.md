@@ -24,6 +24,18 @@ Deployment
 
 ---
 
+## Current Implementation Sequence & Route Mapping
+
+Active delivery intentionally prioritizes core workspace experience ahead of social/real-time modules:
+
+1. **Frontend Foundation & Dashboard UI** — Complete with mock data; temporarily served at `/`.
+2. **AI Workspace Frontend MVP** — Next active milestone at `/ai-chat` (dedicated three-panel layout, Zustand + `localStorage`, provider-independent AI adapter with Gemini initial via Next.js `/api/chat`).
+3. **Public Landing Page** — Claims `/` when implemented and migrates Dashboard to `/dashboard`.
+4. **Backend & Persistence** — FastAPI + Python backend, Supabase PostgreSQL/Auth/Storage, schema deduplication, and AI table design.
+5. **Progressive Feature Expansion** — `/tasks`, `/notes`, `/calendar`, `/messages`, `/settings`, Communities, Study Rooms, Matchmaking, Gamification, Analytics, and deferred AI capabilities.
+
+---
+
 # Phase 1 — Public Website
 
 ## Landing Page
@@ -110,16 +122,27 @@ Deployment
 
 ---
 
-# Phase 7 — AI Workspace
+# Phase 7 — AI Workspace (`/ai-chat`)
 
-- AI Chat Assistant
-- AI Study Planner
-- AI Flashcard Generator
-- AI Quiz Generator
-- AI Notes Summarizer
-- AI Revision Planner
-- AI Learning Recommendations
-- AI Weekly Progress Review
+## MVP (Frontend Phase 1 — Approved Scope)
+- Session management (Zustand + temporary `localStorage` persistence)
+- Structured JSON Knowledge Blocks (validated TypeScript schemas, non-streaming initially)
+- Markdown rendering & code display
+- Prompt Composer & tool selection (local/mock mode switching)
+- Response actions (copy, regenerate, explain simpler/deeper, bookmark/local save actions)
+- Local/mock Learning Context Panel (subject, goal, metadata)
+- Responsive layouts (collapsible left navigator & drawer/bottom-sheet context panel)
+- Provider-independent AI adapter (Gemini initial via Next.js `POST /api/chat`)
+
+## Deferred (Phase 2+ / Backend Phase)
+- Streaming responses
+- Real document upload processing, PDF parsing, OCR, and RAG
+- Persistent backend AI memory (Supabase / FastAPI)
+- Live interactive Knowledge Graph
+- Collaborative shared AI workspaces
+- Voice conversations
+- Full cross-module persistence (AI Study Planner, Flashcard decks, Quiz Library, Notes sync, Weekly Progress Review)
+- Additional AI providers (Groq, others) behind the adapter interface
 
 ---
 

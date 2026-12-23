@@ -1,6 +1,6 @@
 # 07 — Development Roadmap
 
-Version: 1.0
+Version: 1.1
 
 Status: Active
 
@@ -32,25 +32,30 @@ The goal is to create a platform where learners can study together, stay motivat
 
 ---
 
-# Phase 1 — Foundation ✅
+# Phase 1 — Foundation (Frontend Complete · Backend Pending)
 
 Goal
 
 Set up the project infrastructure.
 
-Tasks
+Completed Tasks (Frontend & Repo)
 
 - Repository setup
 - Documentation
 - Folder structure
 - Git workflow
-- Frontend setup
-- Backend setup
-- Environment configuration
+- Frontend setup (Next.js 16, TypeScript, Tailwind CSS v4, shadcn/ui, Zustand, ESLint, Prettier, Husky)
+- Environment configuration (frontend `.env.local` for Gemini MVP)
+
+Pending Tasks (Backend Phase)
+
+- FastAPI + Python backend setup (`backend/` currently contains only empty TypeScript placeholders to be replaced by a proper Python/FastAPI structure)
+- Supabase PostgreSQL, Auth, and Storage provisioning
+- Database schema deduplication (`04_DATABASE_SCHEMA.md`) and AI Workspace table design
 
 Status
 
-Completed
+Frontend Complete / Backend Pending
 
 ---
 
@@ -413,14 +418,15 @@ User Experience
 
 Frontend
 
-- Next.js
-- React
+- Next.js 16 (App Router)
+- React 19
 - TypeScript
-- Tailwind CSS
-- Shadcn/UI
+- Tailwind CSS v4
+- shadcn/ui (Base UI)
+- Zustand
 - Framer Motion
 
-Backend
+Backend (Target — Not Yet Implemented)
 
 - FastAPI
 - Python
@@ -441,11 +447,11 @@ Realtime
 
 - Supabase Realtime
 
-AI
+AI (Provider-Independent Adapter Architecture)
 
-- Groq
-- OpenAI (Future)
-- LangChain (Future)
+- Gemini (initial provider, `@google/genai`, model `gemini-3.5-flash-lite`; served via Next.js `POST /api/chat` during frontend MVP)
+- Groq (planned future provider behind same adapter)
+- OpenAI / additional providers (future)
 
 Deployment
 
@@ -471,11 +477,18 @@ Version
 
 Current Phase
 
-Planning Complete
+Frontend Foundation & Dashboard UI Complete (Mock Data) · AI Workspace Frontend MVP (Architectural Alignment Approved)
 
-Next Phase
+Next Milestone
 
-Frontend Development
+AI Workspace Frontend MVP at `/ai-chat` (Zustand + `localStorage`, structured JSON Knowledge Blocks, non-streaming Gemini adapter via `/api/chat`, responsive three-panel layout)
+
+Subsequent Milestones
+
+- Public Landing Page at `/` (migrates Dashboard to `/dashboard`)
+- FastAPI + Python backend & Supabase PostgreSQL / Auth / Storage
+- Schema deduplication (`04_DATABASE_SCHEMA.md`) & AI persistence tables
+- Streaming responses, PDF/document RAG, persistent AI memory, and progressive feature routes (`/tasks`, `/notes`, `/calendar`, `/messages`, `/settings`)
 
 ---
 

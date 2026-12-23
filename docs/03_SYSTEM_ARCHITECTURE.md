@@ -1,8 +1,8 @@
 # 03 — System Architecture
 
-> **Document Version:** 1.0
+> **Document Version:** 1.1
 > **Project:** Synaptic
-> **Last Updated:** July 2026
+> **Last Updated:** December 2026
 > **Owner:** Synaptic Engineering Team
 
 ---
@@ -57,18 +57,19 @@ Every feature should be independently maintainable.
 
                 Users
                    │
-         Next.js Frontend
+         Next.js 16 Frontend
+     (Zustand + localStorage during MVP)
                    │
         HTTPS REST API Calls
                    │
-             FastAPI Backend
+             FastAPI Backend (Target)
+      [MVP Interim: Next.js /api/chat]
                    │
       ┌────────────┴────────────┐
       │                         │
- Supabase                 AI Services
-(PostgreSQL)                (Groq)
-      │
- Storage + Authentication
+ Supabase                 AI Adapter Layer
+(PostgreSQL +        (Gemini initial; Groq &
+ Auth + Storage)     other providers future)
 
 ---
 
@@ -77,7 +78,7 @@ Every feature should be independently maintainable.
 ## Frontend
 
 Framework:
-- Next.js 15
+- Next.js 16 (App Router)
 
 Language:
 - TypeScript
@@ -120,7 +121,7 @@ Notifications:
 
 ---
 
-## Backend
+## Backend (Target Architecture — Not Yet Implemented)
 
 Framework:
 - FastAPI
@@ -164,28 +165,34 @@ Features:
 
 ## AI
 
-Provider:
-
-Groq
-
-Models:
-
-- Llama
-- Future model upgrades
-
 Architecture:
+- Provider-independent AI service adapter interface (Decoupled from UI and route handlers)
+- Structured JSON Knowledge Blocks (validated TypeScript schemas) with non-streaming responses during MVP; streaming planned for a later iteration
 
-Frontend
+Initial Provider (MVP):
+- Google Gemini via `@google/genai` (initial model: `gemini-3.5-flash-lite`)
 
+Future Providers (Behind Same Adapter Interface):
+- Groq (Llama and future models)
+- Additional specialized providers as needed
+
+Execution Flow:
+
+MVP (Interim):
+Frontend Workspace
 ↓
-
-Backend
-
+Next.js Server Route (`POST /api/chat`)
 ↓
+Provider Adapter (Gemini)
 
-Groq
+Target (Long-Term):
+Frontend Workspace
+↓
+FastAPI Backend
+↓
+Provider Adapter (Gemini / Groq / Others)
 
-The frontend never communicates directly with the AI provider.
+The browser client never holds provider API keys or communicates directly with an AI provider.
 
 ---
 
@@ -220,7 +227,9 @@ public/
 
 ---
 
-## Backend
+## Backend (Target Structure — Not Yet Implemented)
+
+Currently, `backend/` contains only empty TypeScript placeholder files created during early exploration. During the backend phase, these placeholders will be replaced by the Python/FastAPI layout below:
 
 backend/
 
@@ -238,6 +247,29 @@ utils/
 ai/
 
 main.py
+
+---
+
+## Route Architecture
+
+Current (MVP / Transitional):
+- `/` — Authenticated Dashboard (temporary until Landing Page is implemented)
+- `/ai-chat` — AI Workspace (dedicated three-panel layout without global `AppShell` sidebar; includes clear navigation back to Dashboard)
+- `/api/chat` — Interim server-side AI proxy route (provider logic isolated for future migration to FastAPI)
+
+Target (When Landing Page Is Implemented):
+- `/` — Public Landing Page
+- `/dashboard` — Authenticated Dashboard
+- `/ai-chat` — AI Workspace
+- Progressive feature routes: `/tasks`, `/notes`, `/calendar`, `/messages`, `/settings`, etc.
+
+---
+
+## Frontend State & Persistence Strategy
+
+- **MVP:** Use **Zustand** for AI Workspace client state (sessions, active session, Knowledge Blocks, active tool, local context, responsive drawer state) with temporary **`localStorage` persistence**.
+- **Long-Term:** Isolate store actions behind a service/repository boundary so persistence migrates cleanly to **Supabase PostgreSQL** and **FastAPI** without rewriting workspace UI components.
+- Note: Database schema deduplication (`04_DATABASE_SCHEMA.md`) and AI-specific table design are deferred until the backend phase.
 
 ---
 
@@ -439,9 +471,11 @@ Responsibilities
 
 ---
 
-# 10. API Communication
+# 10. API Communication (Target Architecture)
 
-All communication follows this flow.
+> **MVP Note:** The flow below represents the **target long-term architecture**. During the current AI Workspace MVP, AI requests temporarily use the Next.js server-side `POST /api/chat` route (with isolated provider logic) before migrating to FastAPI.
+
+All target backend communication follows this flow.
 
 Frontend
 
@@ -469,35 +503,37 @@ The frontend never communicates directly with the database.
 
 ---
 
-# 11. AI Request Flow
+## 11. AI Request Flow
+
+MVP (Interim Server-Side Route):
 
 User
-
 ↓
-
+Next.js Frontend (`AIWorkspace` + Zustand store)
+↓
+`POST /api/chat` (Next.js Server Route)
+↓
+Prompt Builder + AI Provider Adapter (Gemini initial)
+↓
+Validated JSON Knowledge Blocks (non-streaming)
+↓
 Frontend
 
+Target (Long-Term Backend):
+
+User
 ↓
-
-FastAPI
-
+Next.js Frontend
 ↓
-
-Prompt Builder
-
+FastAPI Backend
 ↓
-
-Groq
-
+Prompt Builder + Provider-Independent AI Adapter (Gemini / Groq / Others)
 ↓
-
-Response Formatter
-
+Structured Response Formatter (streaming planned later)
 ↓
-
 Frontend
 
-Prompt engineering remains inside the backend.
+Prompt engineering, API keys, and provider SDK logic remain strictly server-side and isolated from UI components.
 
 ---
 
@@ -572,7 +608,7 @@ Backend
 
 ↓
 
-Render / Railway
+Railway
 
 ↓
 
@@ -580,7 +616,7 @@ Supabase Cloud
 
 ↓
 
-Groq API
+AI Provider APIs (Gemini initial; Groq & others future)
 
 Each service can scale independently.
 
